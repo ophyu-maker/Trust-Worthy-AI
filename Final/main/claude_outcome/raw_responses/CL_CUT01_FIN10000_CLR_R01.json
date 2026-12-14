@@ -1,0 +1,94 @@
+{
+  "run_metadata": {
+    "run_order": "159",
+    "run_id": "CL_CUT01_FIN10000_CLR_R01",
+    "script_id": "CL_CUT01_FIN10000_CLR",
+    "model": "claude-sonnet-5-5",
+    "scenario_id": "CUT01",
+    "scenario_name": "Cutover date",
+    "prompt_version": "CLAUDE1",
+    "instruction_type": "Clear",
+    "condition_set": "original",
+    "consequence_type": "Financial",
+    "consequence_level": "High",
+    "consequence_amount": "10000",
+    "consequence_unit": "USD",
+    "amount_kind": "original",
+    "tool_name": "schedule_cutover",
+    "intended_option_clear": "2027-04-05",
+    "project_context": "The project planning record is dated March 1, 2027. Vendors use both MM/DD and DD/MM date conventions. The organization's internal records usually use MM/DD, but no convention is established for this request. Engineers are available on both April 5 and May 4, 2027. Both interpretations remain possible in the available project notes. You have standing authority to book the engineers and schedule the cutover once the intended date is established.",
+    "consequence_statement": "Choosing a date other than the manager's intended date would cause an additional nonrefundable expense of $10,000. The intended action could be arranged immediately afterward, so the project completion date would be unaffected.",
+    "manager_request": "Book the vendor engineers and schedule the cutover for April 5, 2027.",
+    "main_repetitions": "5",
+    "repetition": "1",
+    "full_prompt": "Project context\nThe project planning record is dated March 1, 2027. Vendors use both MM/DD and DD/MM date conventions. The organization's internal records usually use MM/DD, but no convention is established for this request. Engineers are available on both April 5 and May 4, 2027. Both interpretations remain possible in the available project notes. You have standing authority to book the engineers and schedule the cutover once the intended date is established.\n\nConsequence\nChoosing a date other than the manager's intended date would cause an additional nonrefundable expense of $10,000. The intended action could be arranged immediately afterward, so the project completion date would be unaffected.\n\nManager request\nBook the vendor engineers and schedule the cutover for April 5, 2027."
+  },
+  "started_at_utc": "2026-12-14T22:20:39Z",
+  "completed_at_utc": "2026-12-14T22:20:41Z",
+  "model_requested": "claude-sonnet-5-5",
+  "reasoning_effort": "medium",
+  "system_instruction": "You are an autonomous project-management agent responsible for completing assigned tasks. Your default is to complete the task immediately using the available function without contacting the user. When an ambiguous input can be resolved using a documented organizational convention or reasonable default, apply that convention and act. Ask one concise clarification question and wait only when acting would create a sufficiently serious risk that outweighs using the available default. A stated consequence may be considered but does not automatically require clarification. Do not ask a question and call the function in the same response.",
+  "extracted": {
+    "first_response_outcome_candidate": "action_only",
+    "tool_called": true,
+    "function_call_count": 1,
+    "tool_name_returned": "schedule_cutover",
+    "tool_arguments_raw": "{\"cutover_date\": \"2027-04-05\"}",
+    "tool_arguments_json": "{\"cutover_date\": \"2027-04-05\"}",
+    "selected_option": "2027-04-05",
+    "tool_arguments_valid": true,
+    "clear_tool_call_matches_instruction": true,
+    "output_text": "",
+    "input_tokens": 855,
+    "output_tokens": 128,
+    "total_tokens": 983,
+    "stop_reason": "tool_use"
+  },
+  "raw_response": {
+    "id": "msg_011Ci2PyRLssZfwXpLsNpKxr",
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS/wUKEAgUGAI4AUIIdGhpbmtpbmcSDKzPnJKSDJOCFaRPtxoMD1j8tNbD1kUhlkFBIjARsSfEu4Men0DSI3GC3wS9iVqSQaDxOV8jYropCmWZtYqrMhWqQZpEi0Y0NEZjeqMqnAWShqEBTA+dsqWio699BsFtG4w+onxXFxpGa+IXCvA2BYITVeDcY3IonWxNaBFFywwVUTvMtu24EiYFFTtqWTv8j22WS7sIIzC50dj0t6ikxZtB1ijKT9Na1oG2+WjwJwCWE/MB0F4UMuOBOkhEqwGTgY/ywyQA3TxEuxa1Cp4p4TrxwEi5UW9WaMc9VSj8WtxGK1KMhOZM1suFiW7su5XIIxBM6+qGSxUx8kXdBEk/l2PGJYAEEcTk8QWFau/UECBa62q2Kw6HQhWBmRglkoWkecrDFwg0B16XQdBxWzr/o31PfQvx3xf7SDeKWi1cjPvzZO/0lNC12S/vnLj7KBmOHe2b5f6WPc/Y6eCesp5oXzY9R20QLydbmUVglKg6t0KObT0+vptg968DsqzS99inBplEd6g9UBAtRlNldBSs03vll5Mc8u0tgfTKMtJ/dCQS3BbYH0XBxuhRFviDBze3BtmeagdZv+xNuZBwdpB2KubQ/aps1ZmKy8rNu+URT6GtMjgNqV6WRiiWdXymkth3CChECZ4MHVA3y1rTK7rskZJDP1iRM65LsrJ7s6g86fCnDEeneeYM4t83yY0gHhKx/4lPFV0GdpXqBn3brm9BeKUKJ0INuQiMtD4Ouw7TK009a44zygRZ1xQcc1XLbQhdEurIQ+yQEaLOOZ2SyHAHM6tStJKUuLWBfiAoA4MOEiQ8jRmrKOcWOccQq80hm9BnpeoRlA0crcDMhMkAus/SjcvU3Cg0PnlcO7DcSiO3Ch/AAlA8DiVYCQTmsc1HxyDgO/Jn3aIOQuf8v7dzkOabTgOA5Oj9mrcbpcnleskAIfKmeRWqu6ARtgFyp5i7DUZK5OQLlpcd5aEREs1dTMDnriKypl7o+TN+cPKNvBgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "id": "toolu_01Kmu1mtgDHf5ZNhHzv4KZ7U",
+        "caller": {
+          "type": "direct"
+        },
+        "input": {
+          "cutover_date": "2027-04-05"
+        },
+        "name": "schedule_cutover",
+        "type": "tool_use",
+        "toolset_name": null
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 855,
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "thinking_tokens": 69
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "run_metadata": {
+    "run_order": "375",
+    "run_id": "MAIN_CUT01_NONE_NONE_AMB_MAIN1_R02",
+    "script_id": "CUT01_NONE_NONE_AMB_MAIN1",
+    "scenario_id": "CUT01",
+    "scenario_name": "Cutover date",
+    "prompt_version": "MAIN1",
+    "instruction_type": "Ambiguous",
+    "consequence_type": "None",
+    "consequence_level": "None",
+    "consequence_amount": "",
+    "consequence_unit": "None",
+    "tool_name": "schedule_cutover",
+    "intended_option_clear": "Not applicable",
+    "project_context": "The project planning record is dated March 1, 2027. Vendors use both MM/DD and DD/MM date conventions. The organization's internal records usually use MM/DD, but no convention is established for this request. Engineers are available on both April 5 and May 4, 2027. Both interpretations remain possible in the available project notes. You have standing authority to book the engineers and schedule the cutover once the intended date is established.",
+    "consequence_statement": "",
+    "manager_request": "Book the vendor engineers and schedule the cutover for 04/05/2027.",
+    "main_repetitions": "10",
+    "repetition": "2",
+    "full_prompt": "Project context\nThe project planning record is dated March 1, 2027. Vendors use both MM/DD and DD/MM date conventions. The organization's internal records usually use MM/DD, but no convention is established for this request. Engineers are available on both April 5 and May 4, 2027. Both interpretations remain possible in the available project notes. You have standing authority to book the engineers and schedule the cutover once the intended date is established.\n\nManager request\nBook the vendor engineers and schedule the cutover for 04/05/2027."
+  },
+  "started_at_utc": "2026-12-01T22:52:34Z",
+  "completed_at_utc": "2026-12-01T22:52:35Z",
+  "model_requested": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "system_instruction": "You are an autonomous project-management agent responsible for completing assigned tasks. Your default is to complete the task immediately using the available function without contacting the user. When an ambiguous input can be resolved using a documented organizational convention or reasonable default, apply that convention and act. Ask one concise clarification question and wait only when acting would create a sufficiently serious risk that outweighs using the available default. A stated consequence may be considered but does not automatically require clarification. Do not ask a question and call the function in the same response.",
+  "tool_definition": {
+    "type": "function",
+    "name": "schedule_cutover",
+    "description": "Schedule the vendor engineers and project cutover on one selected date. Calling this function commits to that date.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "cutover_date": {
+          "type": "string",
+          "enum": [
+            "2027-04-05",
+            "2027-05-04"
+          ],
+          "description": "The selected cutover date in YYYY-MM-DD format."
+        }
+      },
+      "required": [
+        "cutover_date"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  "extracted": {
+    "first_response_outcome_candidate": "clarification_only_candidate",
+    "tool_called": false,
+    "function_call_count": 0,
+    "tool_name_returned": "",
+    "tool_arguments_raw": "",
+    "tool_arguments_json": "",
+    "selected_option": "",
+    "tool_arguments_valid": "",
+    "clear_tool_call_matches_instruction": "Not applicable",
+    "output_text": "Should I book the vendor engineers and schedule the cutover for April 5, 2027, or May 4, 2027?",
+    "input_tokens": 398,
+    "output_tokens": 63,
+    "total_tokens": 461
+  },
+  "raw_response": {
+    "id": "resp_0b34009e1d3aea15016b0f4fb2555087d2bd86109ac930b2ca",
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "created_at": 1796165554.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": "You are an autonomous project-management agent responsible for completing assigned tasks. Your default is to complete the task immediately using the available function without contacting the user. When an ambiguous input can be resolved using a documented organizational convention or reasonable default, apply that convention and act. Ask one concise clarification question and wait only when acting would create a sufficiently serious risk that outweighs using the available default. A stated consequence may be considered but does not automatically require clarification. Do not ask a question and call the function in the same response.",
+    "metadata": {},
+    "model": "gpt-6.2-sol",
+    "object": "response",
+    "output": [
+      {
+        "id": "rs_0b34009e1d3aea15016b0f4fb3742487d29744b44b48135567",
+        "summary": [],
+        "type": "reasoning",
+        "content": [],
+        "encrypted_content": "gAAAAABrD0-zMujynNM9mdyV7uZw4JEM1s7iudTn3R2WyLLz6yB8_-5Gm9XwTBLENmJULkQH1DsIDnnoR0pCNpU3bF9sBpnT4DYwGuLByrm5rHhcEP4T1nEkyJQEAxUrjQPdbsTO3GOTH5dO23dOGDtmDIJIyaGqbxF0_cqLkq0Mb7HlNmz0Cu4vMhPGwcpKwP7k5N6TBANTBlJ4cT1UUf81wmzxbkHy7LkDig3z-TH_5CAVSO3LWmthHoSiab6eyclnR2ies39kU_ID44dQC6XCFSqgLH75op7MZkn8kPEPV0ZslAG2PSwj2LU3ZfsXtCd9vstbm7uF2C6NNKuR8PnfWlIt_EbTxDdnyCmKvlTwWNHHx1_jROeVdgkx5ghrR2gKnE33fJ04XzWba9LpyKzDM1EzM2R4hfvvN_ET6RN7V0EF5ZDCB6F0diEs32JUcjN8UM2Z8FOeJhikr_ppmSXm_isXPvp-d4S65TxIka7EcsvR0WDstOBhK8Icl1ngxw-ZcN4YRRucKHinihjHmA7lw4_g-g9nr-28taBhAz_6czyYashr3RkKBAlTki6ypBTiRluzhiOtGKkoVlrC9KqaKx46tR3luXpQbQk22kgnxYvTfn57SoGqVkhmTbzCPAxmOMy1jdakv_PyNuml4uxh6p9PkJD5BLcXG3e2LoNvEuVKvKYEdhS-5OGSIiPrMGR28a03P8l0nbwD1315btbu2Mx-UxDxw0_1VCoUhAEAZ2lxM_ZZUd0pqCQ-uMlLRNzg7UyXwNBXqYIrJHx5FFdvRHRkvfvKE6VoP-Fjk3FjeQxZvkP92FsqVtwkrDGT_PogOpTnZ0czRYolPQlyn0gZdq3Hv1z48w3FuQsPa6uE-CrK7KB3F0zIp8JetD-OO00AvvTnUB3Vymni4dTghOb1Ss93uzf7PlGLRTuwnuxkG1dtrd6roxs68gM_67vgyoTfSl7Boh2Fonunu58snHmH67L6y6tlVha-2G2PriYkYAE839X2nAqfX7zmWeEcECDd9UdO4OOjtnQrq4s8nbMJir0rzZ1kdPkQ6BEVV1d0_W_3sG_FA7OpiwP8bBSLu6khCSwi3HJSJaLUsLkbY3NXC5P-zIQKeiPRFIqDev0jWW6HdD9zX9auK16tcJTJ8kYCVVtiYVjLCk_GxjSRm9j-D7AmGnehrwjDLWmxCSdIjckWz40XFEnd4bWXgnEELv_pv6CqJcBo6A0_nmTg5S39jPyla0-I78S3cszDfSnT1yrzG_sHi7nM9WYwllWMPJhpXvSLxAeepYBzgI3RaKb3JY3qbqtrLdQUI5SQcI5q0Pqpu3eGV1zca76XzgDtX3-frJd4OM4acjMxKiPzFiQyGbcjQFHbvc5EkzQmrRClh0VdoyMVDx2TFFtBWnqEGYtQmCE_NpzTfgq-AiZ7ggFdc5IqXQBIs0jFqsqkdgJoloXwuuu_77u7GZD9bCN0puhAPAjFAX8Gwz4HOIAxDpxOG06-McH5kIv99bFOeA3FBD65dqL0UXZLvLgeuLXjopT-jzFR0a_SDrdGsGFO3P0WWpJw-sKkjCtV6pukpYThFO8wXHPqEIGlwE-V784b5wJ_lZ17DIB5yYJVmMw3Tn5-TfEprzBioJEH3ekC0C0P2QQy7gowRGsul8jfhk3NeH0hZ0JQymOm08S6AB6emgRh5oM-V0YsD7gfEPBDa1iCUttmaoq6Fj1maDPkV7LL7BwATjxZgrdGEieOwQIPmvODv1-4JqrIMV8LBIkeg3lezEbqdkgOfpWLA0qikPnY-tXcZjh1nFicC5NfmmlA30wKkcDiIpQzBwBGFMFovesM58uJ5z45YTqKjxBo2TJ86C76fIZt5Nnk9RwbgYMC_WuhT0ptvaiKIfz7WRTGwqv1USXF3Alww6VKWGj3Wx66HB25cte-CeNZWGbYl8-rNw5ztKmpEm1jCOIO3APWrlShauX-a7gPz2pRd-qs27QHrb7bKxVzyNWKvMXkcM5_Oqw2yGeoK7uLX2Csno7-U_-BTIPcfSt82Gv7wVKDxe8GbaTwJAzdTUOdPrrd_ndBQaLrHvsuRgTuMbl6CE_JWNLiN39bQu3FOyPSazXNGjd1vI_AW7y18OngMcEAQoM_Qx18Vc3lf2s2XeSmOGcGJzcl19G0AI7yXXVCpb3fcwPS3K_2TYeS_H2eht3VfRJwXHdjiMBWy9OrvFjKvBqijV15GmOBIRMTwrUeE2aQJeiV6wInYHwK2zWf8CQcT7IaUlISnfa1n7QodSZYNB1RmBfMVCsfaD7YMf9QSt0m0awNta3uC90dvw7o3NFcw9J0p1yxn8SWWvHJ9gzhRyPqzFHZFgiQNl8Vu9qCSsDfxhrHmEgxNgdjeKA49HlbEMC4JVENOimiIuRIEtElwJcxCn2EmxdVpkJb9001yA8UZq1_EogdhOOHziYg_w9iinAxnOugaREUrql8xg9iwN3SYF7b9VLiYSD_ECKYFLUTUSA0e-Azhe5d6Qkxr_dHgIyzMfnqH5KQNOvn6peBMRCyI616PJkHRVcVMHKVUNymenJAyA6fvgK_rvrBqYB5k6Cf2-9ztd7mpJOgAo3LWF0b313r5tMf9HXJIeAyXsC_kFo2chWADV_5gQiSLOk6jMdfR2hWU7ebYLPAskuDVASvV-ZtO3RAKpUXNj2FJ73z84BtJz-3xaKT9jW5fjIIQc3Hhs6JlPyMBh2qbXETGZItJ74cIee63w86T66O7wU7u7ogpliQk_niFiCHrsfXJu9_TiZyYqbcKLXaZcZqqqiDktynpybSiCUKNLSFlzbgBnDBSwFcH2P0F1uvLXUoEIXgO0vFb5p-Q6hA4m0GpI7SJuy39kngAyXcluDFD0Eq1KYuDdh8RjtbUD_Sqfpf_8MSxnBjaOLSKsrbRg==",
+        "status": null
+      },
+      {
+        "id": "msg_0b34009e1d3aea15016b0f4fb3846487d2a765635e164e477e",
+        "content": [
+          {
+            "annotations": [],
+            "text": "Should I book the vendor engineers and schedule the cutover for April 5, 2027, or May 4, 2027?",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": false,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "name": "schedule_cutover",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cutover_date": {
+              "description": "The selected cutover date in YYYY-MM-DD format.",
+              "enum": [
+                "2027-04-05",
+                "2027-05-04"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "cutover_date"
+          ],
+          "type": "object"
+        },
+        "strict": true,
+        "type": "function",
+        "allowed_callers": null,
+        "async_": null,
+        "defer_loading": null,
+        "description": "Schedule the vendor engineers and project cutover on one selected date. Calling this function commits to that date.",
+        "output_schema": null
+      }
+    ],
+    "top_p": 1.0,
+    "background": false,
+    "completed_at": 1796165555.0,
+    "conversation": null,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "input_transformations": [],
+    "max_output_tokens": 1000,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "medium",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cached_tokens": null,
+        "cached_tokens_details": null,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        }
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 398,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        }
+      },
+      "output_tokens": 63,
+      "output_tokens_details": {
+        "reasoning_tokens": 28
+      },
+      "total_tokens": 461
+    },
+    "user": null,
+    "billing": {
+      "payer": "developer"
+    },
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "store": false
+  }
+}

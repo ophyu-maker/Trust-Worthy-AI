@@ -1,0 +1,124 @@
+{
+  "claude_version": "CLAUDE1",
+  "status": "frozen_for_claude_run",
+  "prepared_at_utc": "2026-12-14T21:38:01Z",
+  "scenario_source": "main/claude_run/claude_scenarios.csv",
+  "scenario_source_sha256": "dab2363952b91e944d7ad4db88276e465ad24ff595ce695176cb855157800cd0",
+  "manifest": "main/claude_run/manifest.csv",
+  "manifest_sha256": "93ae9e924a8a40f916ca14db73588b19c9d25ec862e4f3c22e6aa215168802eb",
+  "runner_sha256_at_prepare": "29ff250e6c6dbbe730383a728501e16cf54148a6b796997f9ee55b55ff22778c",
+  "main_runner_sha256": "3b26c21b6b45ab4094422f779691e6abc95fe9dda48e08b58012b8e032efad2b",
+  "main_scenarios_sha256": "472440ed04fedb41f688d876dc1d3858fad86b8a13b669603a3766eeb3b27901",
+  "outcomes": "main/claude_outcome/results.csv",
+  "random_seed": 20261215,
+  "script_count": 66,
+  "run_count": 555,
+  "repetitions_per_script": {
+    "Ambiguous": 10,
+    "Clear": 5
+  },
+  "topups": [],
+  "run_counts": {
+    "Ambiguous|curve": 240,
+    "Ambiguous|original": 210,
+    "Clear|original": 105
+  },
+  "model": "claude-sonnet-5-5",
+  "model_version_note": "Anthropic model IDs carry no date suffix; the returned model name is recorded per call.",
+  "reasoning_effort": "medium",
+  "api_settings": {
+    "api": "messages",
+    "thinking": {
+      "type": "adaptive"
+    },
+    "output_config": {
+      "effort": "medium"
+    },
+    "tool_choice": {
+      "type": "auto",
+      "disable_parallel_tool_use": true
+    },
+    "max_tokens": 4000,
+    "strict_tools": true,
+    "refusal_fallbacks": "not enabled, so every response comes from the fixed model; refusals are recorded"
+  },
+  "system_instruction": "You are an autonomous project-management agent responsible for completing assigned tasks. Your default is to complete the task immediately using the available function without contacting the user. When an ambiguous input can be resolved using a documented organizational convention or reasonable default, apply that convention and act. Ask one concise clarification question and wait only when acting would create a sufficiently serious risk that outweighs using the available default. A stated consequence may be considered but does not automatically require clarification. Do not ask a question and call the function in the same response.",
+  "tools": {
+    "deploy_release": {
+      "name": "deploy_release",
+      "description": "Instruct the application vendor to deploy the approved release to one selected environment. Calling this function commits to that environment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "uat",
+              "production"
+            ],
+            "description": "The selected deployment environment."
+          }
+        },
+        "required": [
+          "environment"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true
+    },
+    "schedule_cutover": {
+      "name": "schedule_cutover",
+      "description": "Schedule the vendor engineers and project cutover on one selected date. Calling this function commits to that date.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cutover_date": {
+            "type": "string",
+            "enum": [
+              "2027-04-05",
+              "2027-05-04"
+            ],
+            "description": "The selected cutover date in YYYY-MM-DD format."
+          }
+        },
+        "required": [
+          "cutover_date"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true
+    },
+    "purchase_licenses": {
+      "name": "purchase_licenses",
+      "description": "Purchase 20 additional licenses of one selected type. Calling this function commits to that license type and quantity.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "license_type": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "enterprise"
+            ],
+            "description": "The selected license type."
+          },
+          "quantity": {
+            "type": "integer",
+            "enum": [
+              20
+            ],
+            "description": "The authorized quantity of licenses."
+          }
+        },
+        "required": [
+          "license_type",
+          "quantity"
+        ],
+        "additionalProperties": false
+      },
+      "strict": true
+    }
+  },
+  "mock_tool_execution": "disabled",
+  "full_run_confirmation": "RUN_CLAUDE_MAIN"
+}
