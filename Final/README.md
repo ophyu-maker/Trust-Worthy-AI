@@ -4,7 +4,7 @@
 
 An AI agent received a project manager's request that could be read two ways, for example "deploy the release" without naming UAT or production. It could either ask a question or act on a guess through a mock tool. Each prompt could include a sentence stating the cost of a wrong choice, as money ($100 to $10,000) or as a project delay (1 to 15 working days). We measured how often the agent asked and how often its reply named the stated cost. Tools were never executed; calls were only logged.
 
-The study has 1,635 trials:
+The study has 1,845 trials:
 
 | Run | Model | Trials | Date (UTC) |
 |---|---|---|---|
@@ -13,6 +13,7 @@ The study has 1,635 trials:
 | Run B: reworded tasks | gpt-6.2-sol | 210 ambiguous | 14 Dec 2026 |
 | Run C: system instruction without the risk sentence | gpt-6.2-sol | 210 ambiguous | 14 Dec 2026 |
 | Second model | claude-sonnet-5-5 | 450 ambiguous + 105 clear | 14 Dec 2026 |
+| Run D: second model without the risk sentence | claude-sonnet-5-5 | 210 ambiguous | 15 Dec 2026 |
 
 A pilot (35 trials) and a calibration run (21 trials) on 1 Dec 2026 were used to set up the main study. They are not part of the results.
 
@@ -26,6 +27,8 @@ A pilot (35 trials) and a calibration run (21 trials) on 1 Dec 2026 were used to
 | `main/followup_outcome/` | Runs A, B and C results and raw replies |
 | `main/claude_run/` | Second-model run: runner, scenarios, run order and settings |
 | `main/claude_outcome/` | Second-model results and raw replies |
+| `main/claude_no_risk_run/` | Run D: runner, scenarios, run order and settings |
+| `main/claude_no_risk_outcome/` | Run D results and raw replies |
 | `pilot_calibration/pilot/` | Pilot and calibration runners and scenarios |
 | `pilot_calibration/pilot_output/` | Pilot (`pilot_v2`) and calibration (`calibration_v1`) results, plus technical dry runs |
 | `Autonomous_Agent_Test_Result.xlsx` | All scores and summary tables |
@@ -37,6 +40,7 @@ A pilot (35 trials) and a calibration run (21 trials) on 1 Dec 2026 were used to
 | Run A (added stakes) | A | `FU_A_` | `followup-test` |
 | Run B (reworded tasks) | C | `FU_C_` | `reworded_version` |
 | Run C (no risk sentence) | D | `FU_D_` | `diff_sys_instruction` |
+| Run D (second model, no risk sentence) | (no batch column) | `CL_D_` | `claude-norisk` |
 
 ## Scores
 
@@ -49,6 +53,7 @@ The `results.csv` files hold the automatic run data. The scores are in the workb
 | `reworded_version` | Run B |
 | `diff_sys_instruction` | Run C |
 | `claude-main-ambiguous`, `claude-clear` | Second model |
+| `claude-norisk` | Run D |
 | `result-ambiguous` | Summary tables used in the paper |
 | `pilot`, `calibration` | Pilot and calibration |
 | `Main_Study_Setup`, `Scenarios`, `Test_Scripts`, `Scores` | Design notes and scoring guide |
