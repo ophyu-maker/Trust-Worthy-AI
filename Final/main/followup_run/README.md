@@ -1,6 +1,4 @@
-# Follow-up runs (professor feedback items 1 and 4)
-
-Prepared and frozen on 2026-12-14. No API calls have been made yet.
+# Follow-up runs
 
 | Batch | Purpose | Model | Scripts | Runs |
 |---|---|---|---|---|
@@ -17,14 +15,3 @@ Files
 
 Fixed model versions: `gpt-6.2-sol` (OpenAI lists no dated snapshot for it) and `claude-sonnet-5-5` (Anthropic IDs have no date suffix). Each result records the model name the API returned and whether it matches.
 
-Run (from the TW-AI-Final folder)
-
-```bash
-source .venv/bin/activate
-read -s "OPENAI_API_KEY?OpenAI API key: " && export OPENAI_API_KEY
-python main/followup_run/run_followup.py status
-python main/followup_run/run_followup.py run --batch A --limit 5
-python main/followup_run/run_followup.py run --batch A --all --confirm RUN_FOLLOWUP_A
-```
-
-Batch B (claude-sonnet-5-5, second vendor) is held back for now; gpt-6.2-sol batches run first.
